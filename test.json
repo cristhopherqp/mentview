@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "app": "MentView",
+  "meta": {
+    "title": "Desarrollo Web",
+    "description": "Mapa maestro de arquitectura y fundamentos web",
+    "updatedAt": "2026-11-28T19:00:00Z"
+  },
+  "rootMapId": "map-root",
+  "maps": {
+    "map-root": {
+      "id": "map-root",
+      "title": "Desarrollo Web",
+      "layout": "freeform",
+      "groups": [
+        { "id": "g-cliente", "name": "Lado Cliente", "color": "#2f855a" }
+      ],
+      "nodes": [
+        {
+          "id": "n-frontend",
+          "title": "Frontend",
+          "summary": "Interfaz, estado y comunicación desde el navegador.",
+          "x": 140,
+          "y": 180,
+          "groupId": "g-cliente",
+          "color": null,
+          "tags": ["Cliente", "Fundamento"],
+          "subMapId": "map-frontend",
+          "sections": [
+            {
+              "id": "sec-1",
+              "title": "Qué abarca",
+              "tone": "default",
+              "open": true,
+              "content": "HTML semántico, CSS moderno y JavaScript para gestionar el DOM y eventos."
+            },
+            {
+              "id": "sec-2",
+              "title": "Errores frecuentes",
+              "tone": "danger",
+              "open": false,
+              "content": "Manipular el DOM con innerHTML sin sanitizar o mezclar estado con presentación."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-1",
+          "from": "n-frontend",
+          "to": "n-backend",
+          "label": "Peticiones HTTP / JSON",
+          "style": "solid"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "sc-http",
+          "name": "Ciclo de una petición HTTP",
+          "description": "Desde la acción del usuario hasta el renderizado de la respuesta.",
+          "steps": [
+            {
+              "nodeId": "n-frontend",
+              "edgeId": null,
+              "title": "El usuario dispara una acción",
+              "detail": "El navegador construye una petición GET/POST con cabeceras y cuerpo JSON."
+            }
+          ]
+        }
+      ] 
+    },
+    "map-frontend": {
+      "id": "map-frontend",
+      "title": "Arquitectura Frontend",
+      "layout": "columns",
+      "groups": [
+        { "id": "g-base", "name": "1. Fundamentos", "color": "#2f855a" },
+        { "id": "g-dom", "name": "2. DOM y Eventos", "color": "#0f766e" }
+      ],
+      "nodes": [],
+      "edges": [],
+      "scenarios": []
+    }
+  }
+}

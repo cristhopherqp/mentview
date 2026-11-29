@@ -1,0 +1,10 @@
+# Planificación local (no versionar)
+LOCALplan.md
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

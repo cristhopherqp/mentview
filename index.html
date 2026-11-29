@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoMap — Gestión de Información Empresarial</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barra superior de controles -->
+    <header id="topbar" class="topbar" role="banner">
+      <div class="topbar-group topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M10 6.5h4M17.5 10v4M14 17.5h-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">InfoMap</h1>
+          <span id="save-indicator" class="save-indicator" aria-live="polite" title="Estado de guardado automático">
+            <span class="save-dot"></span>
+            <span class="save-label">Guardado localmente</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-divider" aria-hidden="true"></div>
+
+      <!-- Edición visual del mapa -->
+      <div class="topbar-group topbar-edit-actions">
+        <button id="btn-add-node" type="button" class="btn btn-primary" title="Agregar un nuevo rol en el centro visible">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+          <span>Nuevo Nodo</span>
+        </button>
+        <button id="btn-connect-mode" type="button" class="btn btn-secondary" aria-pressed="false" title="Modo Conectar: haz clic en el nodo origen y luego en el destino">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="18" r="3"></circle>
+            <circle cx="19" cy="6" r="3"></circle>
+            <path d="M7.5 16.2C11 14 13 10 16.5 7.8"></path>
+            <path d="M14 6h5v5"></path>
+          </svg>
+          <span>Conectar</span>
+        </button>
+      </div>
+
+      <div class="topbar-divider" aria-hidden="true"></div>
+
+      <!-- Nivel de empresa y filtros visuales -->
+      <div class="topbar-group topbar-maturity">
+        <select id="select-company-level" class="select-input" aria-label="Nivel de madurez de empresa" title="Nivel de madurez de empresa (1 a 4)"></select>
+
+        <label class="switch-inline" title="Elegir entre mostrar atenuados los roles absorbidos o ocultarlos del mapa">
+          <input type="checkbox" id="toggle-show-absorbed" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text">Absorbidos</span>
+        </label>
+
+        <span id="level-stats-pill" class="stats-pill" title="Roles activos y absorbidos en este nivel">24 activos</span>
+      </div>
+
+      <div class="topbar-divider" aria-hidden="true"></div>
+
+      <!-- Modo IA, etiquetas y buscador -->
+      <div class="topbar-group topbar-modes">
+        <button id="btn-ai-mode" type="button" class="btn btn-ai" aria-pressed="false" title="Resaltar el impacto de la Inteligencia Artificial en cada rol">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+          </svg>
+          <span>Impacto IA</span>
+        </button>
+
+        <button id="btn-edge-labels" type="button" class="btn btn-ghost btn-icon-text is-active" aria-pressed="true" title="Mostrar u ocultar etiquetas sobre las conexiones">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h10M4 17h7"></path>
+          </svg>
+          <span>Etiquetas</span>
+        </button>
+
+        <div class="search-box">
+          <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="search-nodes" type="search" class="search-input" placeholder="Buscar rol..." autocomplete="off" aria-label="Buscar rol en el mapa">
+          <div id="search-results" class="search-results hidden" role="listbox"></div>
+        </div>
+      </div>
+
+      <!-- Persistencia local -->
+      <div class="topbar-group topbar-file-actions">
+        <button id="btn-export-json" type="button" class="btn btn-ghost btn-compact" title="Exportar JSON (mapa-gestion-informacion.json)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Exportar</span>
+        </button>
+        <button id="btn-import-json" type="button" class="btn btn-ghost btn-compact" title="Importar mapa desde archivo JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>Importar</span>
+        </button>
+        <input id="input-import-json" type="file" accept=".json,application/json" class="sr-only">
+        <button id="btn-reset-data" type="button" class="btn btn-ghost btn-compact btn-danger-subtle" title="Restablecer mapa y escenarios a los datos iniciales">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área principal: lienzo + panel lateral colapsable -->
+    <main id="workspace" class="workspace">
+      <section id="viewport" class="viewport" aria-label="Lienzo interactivo de Gestión de Información">
+        <!-- Contenedor único transformado por pan y zoom -->
+        <div id="world" class="world">
+          <div id="phase-columns" class="phase-columns" aria-hidden="true"></div>
+          <svg id="edges-layer" class="edges-layer" aria-label="Conexiones entre roles">
+            <defs>
+              <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#94a3b8"></path>
+              </marker>
+              <marker id="arrow-feedback" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6366f1"></path>
+              </marker>
+              <marker id="arrow-hover" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"></path>
+              </marker>
+              <marker id="arrow-selected" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"></path>
+              </marker>
+              <marker id="arrow-sim-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea580c"></path>
+              </marker>
+              <marker id="arrow-sim-visited" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"></path>
+              </marker>
+              <marker id="arrow-absorbed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#cbd5e1"></path>
+              </marker>
+              <marker id="arrow-temp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"></path>
+              </marker>
+            </defs>
+            <g id="edges-group"></g>
+            <g id="temp-edge-group"></g>
+          </svg>
+          <div id="nodes-layer" class="nodes-layer"></div>
+        </div>
+
+        <!-- Banner flotante de Modo Conectar -->
+        <div id="connect-banner" class="connect-banner hidden" role="status" aria-live="polite">
+          <span class="connect-pulse" aria-hidden="true"></span>
+          <span id="connect-banner-text">Modo Conectar: haz clic en el nodo origen</span>
+          <button id="btn-cancel-connect" type="button" class="btn btn-xs btn-secondary">Cancelar (Esc)</button>
+        </div>
+
+        <!-- Botón flotante para reabrir inspector si está colapsado -->
+        <button id="btn-open-inspector" type="button" class="floating-inspector-btn hidden" title="Mostrar panel inspector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Inspector</span>
+        </button>
+
+        <!-- Controles flotantes de zoom y encuadre -->
+        <div class="canvas-controls" role="group" aria-label="Controles de navegación del lienzo">
+          <button id="btn-zoom-out" type="button" class="canvas-ctrl-btn" title="Alejar (-)">−</button>
+          <span id="zoom-level" class="zoom-readout" title="Nivel de zoom actual">100%</span>
+          <button id="btn-zoom-in" type="button" class="canvas-ctrl-btn" title="Acercar (+)">+</button>
+          <div class="canvas-ctrl-sep" aria-hidden="true"></div>
+          <button id="btn-fit-view" type="button" class="canvas-ctrl-btn canvas-ctrl-fit" title="Centrar y encuadrar todo el mapa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+            </svg>
+            <span>Centrar</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta flotante del simulador cuando hay un escenario activo -->
+        <div id="scenario-card" class="scenario-card hidden" role="region" aria-label="Detalle del paso actual del escenario"></div>
+      </section>
+
+      <!-- Panel lateral derecho colapsable (Inspector / Editor) -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="Inspector y editor de roles y conexiones">
+        <div class="inspector-header">
+          <div class="inspector-header-title">
+            <span id="inspector-badge" class="inspector-badge">Resumen</span>
+            <h2 id="inspector-title" class="inspector-title">Mapa de Información</h2>
+          </div>
+          <button id="btn-toggle-inspector" type="button" class="btn-icon" title="Colapsar panel lateral" aria-label="Colapsar panel lateral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </main>
+
+    <!-- Barra inferior del simulador de escenarios -->
+    <footer id="scenario-bar" class="scenario-bar" role="region" aria-label="Simulador de escenarios">
+      <div class="scenario-bar-left">
+        <div class="scenario-label-group">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span class="scenario-bar-title">Simulador de Escenarios</span>
+        </div>
+        <select id="select-scenario" class="select-input select-scenario" aria-label="Seleccionar escenario"></select>
+        <button id="btn-new-scenario" type="button" class="btn btn-xs btn-secondary" title="Crear un nuevo escenario personalizado">
+          + Nuevo
+        </button>
+        <button id="btn-edit-scenario" type="button" class="btn btn-xs btn-ghost hidden" title="Editar escenario seleccionado">
+          Editar
+        </button>
+      </div>
+
+      <div class="scenario-bar-controls">
+        <button id="btn-sim-prev" type="button" class="btn btn-xs btn-secondary" disabled title="Paso anterior (Flecha izquierda)">
+          ← Anterior
+        </button>
+        <span id="scenario-step-counter" class="scenario-step-counter">Selecciona un escenario para simular</span>
+        <button id="btn-sim-next" type="button" class="btn btn-xs btn-primary" disabled title="Paso siguiente (Flecha derecha)">
+          Siguiente →
+        </button>
+        <button id="btn-sim-exit" type="button" class="btn btn-xs btn-danger-subtle hidden" title="Salir de la simulación (Esc)">
+          Salir de simulación
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal reutilizable -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Diálogo</h3>
+        <button id="modal-close-btn" type="button" class="btn-icon" aria-label="Cerrar ventana">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="modal-content" class="modal-content"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Notificaciones tipo toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Carga secuencial compatible con file:// sin CORS ni build tools -->
+  <script src="defaultData.js"></script>
+  <script src="state.js"></script>
+  <script src="canvas.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
