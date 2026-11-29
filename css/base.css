@@ -302,7 +302,7 @@ html, body {
 
 .btn-danger {
   background: var(--tone-danger);
-  color: #ffffff;
+  color: var(--text-on-danger);
   border-color: var(--tone-danger);
 }
 
@@ -856,10 +856,10 @@ html, body {
 }
 
 /* ==========================================================================
-   Compact Desktop Responsive Adjustments (1280px and below)
+   Compact Desktop Responsive Adjustments (1420px and below)
    ========================================================================== */
 
-@media (max-width: 1320px) {
+@media (max-width: 1420px) {
   :root {
     --inspector-width: 356px;
   }

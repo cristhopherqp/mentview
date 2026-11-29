@@ -1,11 +1,18 @@
-# Planificación local (no versionar)
+# Local plan and agents documentation
 LOCALplan.md
 AGENTS.md
 
-# Archivos temporales del sistema y editores
+# System temp files
 .DS_Store
 Thumbs.db
 desktop.ini
 *.log
 .vscode/
 .idea/
+
+# AI generated files
+repomix*
+repomix-output*
+repomix-output.*
+repomix-output/
+repomix.config.json

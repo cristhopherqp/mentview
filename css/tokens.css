@@ -26,6 +26,8 @@
   --text-secondary: #4c6055;
   --text-muted: #687d71;
   --text-on-accent: #ffffff;
+  --text-on-danger: #ffffff;
+  --text-on-sim: #ffffff;
 
   /* Primary accent (Deep sage green) */
   --accent: #2d6a4f;
@@ -115,6 +117,8 @@
   --text-secondary: #9bb0a4;
   --text-muted: #789083;
   --text-on-accent: #0d1a13;
+  --text-on-danger: #1a0707;
+  --text-on-sim: #140b08;
 
   --accent: #52b788;
   --accent-hover: #6cc99d;

@@ -322,7 +322,7 @@
 }
 
 .edge-group.is-sim-active .edge-label-text {
-  fill: #ffffff;
+  fill: var(--text-on-sim);
   font-weight: 700;
 }
 
@@ -414,17 +414,12 @@
 }
 
 /* Subtle stacked-card cue for nodes encapsulating a sub-map */
-.node-card.has-submap {
-  margin-bottom: 6px;
-}
-
 .node-card.has-submap::before,
 .node-card.has-submap::after {
   content: '';
   position: absolute;
   left: 8px;
   right: 8px;
-  height: 7px;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   background: var(--surface-alt);
   border: 1.5px solid var(--border-subtle);
@@ -434,6 +429,7 @@
 }
 
 .node-card.has-submap::before {
+  height: 6px;
   bottom: -6px;
   z-index: -1;
 }
@@ -441,6 +437,7 @@
 .node-card.has-submap::after {
   left: 16px;
   right: 16px;
+  height: 5px;
   bottom: -11px;
   z-index: -2;
   opacity: 0.78;
@@ -544,7 +541,7 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  color: #ffffff;
+  color: var(--text-on-sim);
   background: var(--sim-active);
   box-shadow: var(--shadow-sm);
 }
