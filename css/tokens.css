@@ -1,0 +1,164 @@
+/* ==========================================================================
+   MentView — Design Tokens (Light Sage/Paper & Dark Night Forest)
+   Zero hardcoded colors in JS or SVG: all colors derive from these tokens.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and neutrals — Sage / Paper */
+  --bg-canvas: #f3f6f3;
+  --bg-dot: #cdd8cf;
+  --surface-card: #ffffff;
+  --surface-alt: #f7faf7;
+  --surface-hover: #ebf1ec;
+  --surface-elevated: rgba(255, 255, 255, 0.96);
+  --backdrop-overlay: rgba(15, 25, 20, 0.44);
+
+  /* Borders */
+  --border-subtle: #dce5de;
+  --border-strong: #b9c9be;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+  --text-primary: #17231d;
+  --text-secondary: #4c6055;
+  --text-muted: #687d71;
+  --text-on-accent: #ffffff;
+
+  /* Primary accent (Deep sage green) */
+  --accent: #2d6a4f;
+  --accent-hover: #21513b;
+  --accent-soft: #e6f2ec;
+  --accent-border: #a7d0bc;
+
+  /* Edges and flow */
+  --edge-default: #8da195;
+  --edge-in: #0f766e;
+  --edge-out: #c26d1f;
+  --edge-selected: #1b4332;
+  --edge-temp: #2d6a4f;
+  --edge-label-bg: rgba(255, 255, 255, 0.95);
+  --edge-label-border: #d0ddd4;
+  --edge-label-text: #34473d;
+
+  /* Scenario simulator */
+  --sim-active: #d9532f;
+  --sim-active-soft: #fff3ef;
+  --sim-active-border: #f5b9a8;
+  --sim-active-flow: #ffd8cc;
+  --sim-visited: #0f766e;
+  --sim-visited-soft: #eaf8f6;
+  --sim-visited-border: #99e2d8;
+
+  /* Semantic tones (accordions, alerts, and actions) */
+  --tone-default: #4c6055;
+  --tone-info: #0f766e;
+  --tone-accent: #2d6a4f;
+  --tone-warning: #b45309;
+  --tone-danger: #c0392b;
+  --tone-danger-hover: #9e2c21;
+  --tone-success: #2d6a4f;
+
+  /* Toast */
+  --toast-bg: #17231d;
+  --toast-fg: #f3f6f3;
+  --toast-success-bg: #1e4d38;
+  --toast-error-bg: #8c261c;
+  --toast-warning-bg: #8a4408;
+
+  /* Markdown code blocks */
+  --code-bg: #edf3ee;
+  --code-border: #d5e0d7;
+  --code-text: #1c3a2b;
+
+  /* Layout dimensions */
+  --topbar-height: 52px;
+  --subbar-height: 36px;
+  --scenariobar-height: 50px;
+  --inspector-width: 392px;
+  --node-width: 264px;
+
+  /* Radii and shadows */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 36, 28, 0.05);
+  --shadow-sm: 0 2px 6px rgba(20, 36, 28, 0.07), 0 1px 2px rgba(20, 36, 28, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 36, 28, 0.1), 0 2px 6px rgba(20, 36, 28, 0.05);
+  --shadow-lg: 0 18px 42px rgba(18, 32, 25, 0.16), 0 4px 12px rgba(18, 32, 25, 0.08);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* ==========================================================================
+   Dark Theme — Night Forest
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0f1512;
+  --bg-dot: #23312a;
+  --surface-card: #161f1b;
+  --surface-alt: #1c2823;
+  --surface-hover: #24332c;
+  --surface-elevated: rgba(22, 31, 27, 0.96);
+  --backdrop-overlay: rgba(5, 9, 7, 0.68);
+
+  --border-subtle: #283830;
+  --border-strong: #394e43;
+
+  --text-primary: #e4eee8;
+  --text-secondary: #9bb0a4;
+  --text-muted: #789083;
+  --text-on-accent: #0d1a13;
+
+  --accent: #52b788;
+  --accent-hover: #6cc99d;
+  --accent-soft: #1a3328;
+  --accent-border: #2f5e48;
+
+  --edge-default: #4d6357;
+  --edge-in: #2dd4bf;
+  --edge-out: #f59e0b;
+  --edge-selected: #74d3a7;
+  --edge-temp: #52b788;
+  --edge-label-bg: rgba(22, 31, 27, 0.94);
+  --edge-label-border: #32453b;
+  --edge-label-text: #c7d9ce;
+
+  --sim-active: #fb714c;
+  --sim-active-soft: #2e1b16;
+  --sim-active-border: #7a3523;
+  --sim-active-flow: #ffd4c7;
+  --sim-visited: #2dd4bf;
+  --sim-visited-soft: #142c29;
+  --sim-visited-border: #1e5952;
+
+  --tone-default: #9bb0a4;
+  --tone-info: #2dd4bf;
+  --tone-accent: #52b788;
+  --tone-warning: #f59e0b;
+  --tone-danger: #f87171;
+  --tone-danger-hover: #ef4444;
+  --tone-success: #52b788;
+
+  --toast-bg: #223029;
+  --toast-fg: #e4eee8;
+  --toast-success-bg: #1b4332;
+  --toast-error-bg: #5c1f1a;
+  --toast-warning-bg: #573409;
+
+  --code-bg: #111915;
+  --code-border: #293931;
+  --code-text: #b7e4c7;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.58);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}

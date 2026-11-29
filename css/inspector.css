@@ -1,0 +1,515 @@
+/* ==========================================================================
+   MentView — Right Inspector Panel, Safe Markdown & Node Editor
+   ========================================================================== */
+
+.inspector-panel {
+  width: var(--inspector-width);
+  min-width: var(--inspector-width);
+  background: var(--surface-card);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 25;
+  box-shadow: -4px 0 18px rgba(0, 0, 0, 0.04);
+  transition: width 0.2s ease, min-width 0.2s ease;
+}
+
+.inspector-panel.is-collapsed {
+  width: 0;
+  min-width: 0;
+  border-left: none;
+  overflow: hidden;
+}
+
+.inspector-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+
+.inspector-header-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inspector-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.inspector-badge {
+  --badge-color: var(--accent);
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  color: var(--badge-color);
+  background: color-mix(in srgb, var(--badge-color) 14%, transparent);
+}
+
+.dirty-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  color: var(--tone-warning);
+  background: color-mix(in srgb, var(--tone-warning) 16%, transparent);
+}
+
+.inspector-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.inspector-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Critical: prevent vertical compression of <details> accordions inside flex column */
+.inspector-body > * {
+  flex-shrink: 0;
+}
+
+.inspector-summary {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inspector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   Sub-Map Box and Cross-References ("Also present in...")
+   ========================================================================== */
+
+.submap-box,
+.cross-ref-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.submap-box {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-alt));
+}
+
+.cross-ref-box {
+  border-color: color-mix(in srgb, var(--tone-info) 35%, var(--border-subtle));
+  background: color-mix(in srgb, var(--tone-info) 7%, var(--surface-alt));
+}
+
+.box-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.cross-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cross-ref-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cross-ref-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cross-ref-map {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   <details> Accordions with Semantic Tones via color-mix()
+   ========================================================================== */
+
+.accordion {
+  --acc-tone: var(--tone-default);
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  overflow: hidden;
+}
+
+.accordion summary {
+  list-style: none;
+  padding: 9px 12px;
+  font-size: 12.6px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-alt);
+  user-select: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  content: '▸';
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.accordion[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.accordion[open] summary {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.accordion-tone-info { --acc-tone: var(--tone-info); }
+.accordion-tone-accent { --acc-tone: var(--tone-accent); }
+.accordion-tone-warning { --acc-tone: var(--tone-warning); }
+.accordion-tone-danger { --acc-tone: var(--tone-danger); }
+
+.accordion-tone-info,
+.accordion-tone-accent,
+.accordion-tone-warning,
+.accordion-tone-danger {
+  border-color: color-mix(in srgb, var(--acc-tone) 34%, var(--border-subtle));
+}
+
+.accordion-tone-info summary,
+.accordion-tone-accent summary,
+.accordion-tone-warning summary,
+.accordion-tone-danger summary {
+  color: var(--acc-tone);
+  background: color-mix(in srgb, var(--acc-tone) 11%, var(--surface-card));
+}
+
+.accordion-content {
+  padding: 11px 12px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Safe Lightweight Markdown Content Styles (.md-content)
+   ========================================================================== */
+
+.md-content > *:first-child {
+  margin-top: 0;
+}
+
+.md-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-content p {
+  margin: 0 0 8px;
+}
+
+.md-content h4,
+.md-content h5 {
+  margin: 10px 0 5px;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.md-content ul,
+.md-content ol {
+  margin: 0 0 8px;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.md-content strong {
+  color: var(--text-primary);
+}
+
+.md-content code {
+  font-family: var(--font-mono);
+  font-size: 11.6px;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-text);
+}
+
+.md-content pre {
+  margin: 6px 0 9px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  overflow-x: auto;
+}
+
+.md-content pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.md-content blockquote {
+  margin: 6px 0 9px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--text-primary);
+}
+
+.md-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-content a:hover {
+  color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   Connections, Map Overview, and Sections Editor
+   ========================================================================== */
+
+.conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.conn-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+}
+
+.conn-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.conn-dir {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+}
+
+.conn-dir:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.conn-dir.is-in {
+  color: var(--edge-in);
+}
+
+.conn-dir.is-out {
+  color: var(--edge-out);
+}
+
+.conn-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.overview-stat {
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+}
+
+.overview-stat-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.overview-stat-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.group-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+}
+
+.group-row-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.group-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.form-section-title {
+  margin: 4px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-editor-card {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-input {
+  width: 34px;
+  height: 30px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  cursor: pointer;
+}
+
+.form-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.form-footer-right {
+  display: flex;
+  gap: 6px;
+}
